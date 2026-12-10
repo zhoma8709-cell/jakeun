@@ -455,6 +455,17 @@ document.addEventListener('click', function(e){
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "zpvl3tbcxi");
 </script>
+<!-- ===== 인스타그램 버튼 클릭 트래킹 (Meta InstagramClick · Clarity instagram_click) ===== -->
+<script>
+document.addEventListener('click', function(e){
+  var t = e.target;
+  var a = (t && t.closest) ? t.closest('a.btn-insta, a.igb') : null;
+  if (!a) return;
+  if (typeof fbq === 'function') { fbq('trackCustom', 'InstagramClick'); }
+  if (typeof clarity === 'function') { clarity('event', 'instagram_click'); }
+}, true);
+</script>
+
 </head>
 <body>
 
