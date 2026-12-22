@@ -359,7 +359,23 @@
   .done[hidden]{display:none}
   .done .t{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
   .done p{margin:10px 0 0;font-size:14.5px;color:var(--text-2);line-height:1.7}
-  .done .receipt{margin-top:14px;font-size:13px;color:var(--muted)}
+  .done .receipt{margin-top:10px;font-size:12.5px;color:var(--dim)}
+  .done-ticket{margin:16px 0 0;background:var(--surface-2);border:1px dashed rgba(201,250,80,.45);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+  .done-ticket .tk-label{font-size:11.5px;color:var(--dim);font-weight:700}
+  .done-ticket .tk-no{font-size:17px;font-weight:900;color:var(--accent);letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+  .done-ticket .tk-pill{font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent);padding:0 15px;min-height:40px;border:0;border-radius:999px;white-space:nowrap;cursor:pointer}
+  .done-kakao-card{margin:16px 0 0;background:linear-gradient(180deg,rgba(254,229,0,.11) 0%,rgba(20,23,28,1) 65%);border:1.5px solid rgba(254,229,0,.5);border-radius:18px;padding:18px 15px 15px;text-align:left}
+  .done-kakao-kicker{display:inline-block;font-size:11.5px;font-weight:800;color:#fee500;background:rgba(254,229,0,.12);border:1px solid rgba(254,229,0,.35);padding:4px 9px;border-radius:999px}
+  .done-kakao-title{margin:10px 0 0;font-size:18px;line-height:1.38;font-weight:800;letter-spacing:-.03em;color:var(--text)}
+  .done-kakao-title span{color:#fee500}
+  .done-kakao-desc{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--text-2)}
+  .done-chat-preview{margin:12px 0 0;background:#232a36;border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:6px}
+  .done-chat-cap{font-size:10.5px;color:#93a0b4;font-weight:700}
+  .done-bubble-me{align-self:flex-end;background:#fee500;color:#191600;font-size:12px;font-weight:700;padding:7px 10px;border-radius:11px 11px 3px 11px;line-height:1.4;max-width:92%}
+  .done-bubble-rep{align-self:flex-start;background:#fff;color:#111;font-size:12px;font-weight:600;padding:6px 10px;border-radius:11px 11px 11px 3px;line-height:1.4;max-width:92%}
+  .btn-kakao-done{margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:14px;background:#fee500;color:#191600;font-size:16.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 8px 22px -10px rgba(254,229,0,.6)}
+  .btn-kakao-done:active{transform:translateY(1px)}
+  .done .done-call{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
   @media (min-width:760px){.form-card{padding:30px 28px}}
   #consult-form{scroll-margin-top:72px}
 
@@ -993,8 +1009,30 @@ document.addEventListener('click', function(e){
       </form>
 
       <div class="done" id="done" hidden>
-        <p class="t">접수되었습니다.</p>
-        <p>필요한 공사와 예상 비용을 확인한 뒤 순차적으로 연락드리겠습니다.</p>
+        <p class="t">접수는 끝났습니다!<br>이제 사진 2장만 보내주세요</p>
+        <p id="doneSub">카톡으로 편하게 안내해 드릴게요.</p>
+        <div class="done-ticket">
+          <div>
+            <div class="tk-label">접수번호 (카톡에 붙여넣기)</div>
+            <div class="tk-no" id="doneTicketNo">접수 완료</div>
+          </div>
+          <button type="button" class="tk-pill" id="copyTicketBtn">복사</button>
+        </div>
+        <div class="done-kakao-card">
+          <span class="done-kakao-kicker">평균 하루 내 가견적 회신</span>
+          <p class="done-kakao-title">현장 사진 <span>2~3장만</span> 보내시면<br>하루 안에 가견적 보내드립니다</p>
+          <a class="btn-kakao-done" id="doneKakaoBtn" href="https://open.kakao.com/o/sbznXkZi" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-4.97 0-9 3.13-9 6.99 0 2.5 1.63 4.7 4.09 5.94-.16.6-.58 2.16-.66 2.5 0 0-.02.14.07.2.09.06.2.02.2.02.28-.04 2.6-1.7 3.14-2.06.5.07 1.01.1 1.53.1 4.97 0 9-3.13 9-6.99S16.97 3.2 12 3.2z"/></svg>
+            카톡으로 사진 보내기
+          </a>
+          <p class="done-kakao-desc">버튼을 누르면 접수번호가 복사돼요. 채팅창에 붙여넣고 사진과 함께 보내주세요.</p>
+          <div class="done-chat-preview">
+            <span class="done-chat-cap">이렇게만 보내시면 끝 (10초)</span>
+            <span class="done-bubble-me" id="doneChatSample">접수번호 / 사진 2장 보내요!</span>
+            <span class="done-bubble-rep">확인했습니다! 하루 안에 가견적 보내드릴게요</span>
+          </div>
+          <p class="done-call">카톡이 어려우시면 남겨주신 번호로 전화드릴게요.</p>
+        </div>
         <p class="receipt" id="receipt"></p>
       </div>
 
@@ -1197,11 +1235,45 @@ document.addEventListener('click', function(e){
 
       if (typeof slPixel === "function") slPixel("Lead", { content_name: "무료견적", content_category: picked.join(",") });
 
-      receipt.textContent = (data.id ? "접수번호 " + data.id + " · " : "") + "연락처 " + payload.phone;
+      var tid = data.id || "";
+      var copyText = tid ? (tid + " / " + (payload.region || "") + " 사진 보냅니다") : ((payload.name || "") + " / " + (payload.region || "") + " 사진 보냅니다");
+      var tkEl = document.getElementById("doneTicketNo");
+      var subEl = document.getElementById("doneSub");
+      var chatEl = document.getElementById("doneChatSample");
+      var cpBtn = document.getElementById("copyTicketBtn");
+      var kakaoBtn = document.getElementById("doneKakaoBtn");
+      if (tkEl) tkEl.textContent = tid || "접수 완료";
+      if (subEl && (payload.name || payload.region)) {
+        subEl.textContent = (payload.name ? payload.name + "님" : "고객님") + (payload.region ? " · " + payload.region : "") + " — 카톡으로 편하게 안내해 드릴게요.";
+      }
+      if (chatEl) chatEl.textContent = (tid ? tid + " / " : "") + (payload.region ? payload.region + " " : "") + "사진 2장 보내요!";
+      /* 복사는 반드시 고객이 누른 순간에 실행 (아이폰·인앱 브라우저는 자동 복사를 막음) */
+      function legacyCopy(text){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+        document.body.appendChild(ta);
+        var ok = false;
+        try { ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand("copy"); } catch (_e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function doCopy(){
+        if (legacyCopy(copyText)) return Promise.resolve(true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(copyText).then(function(){ return true; }, function(){ return false; });
+        }
+        return Promise.resolve(false);
+      }
+      function copyAndShow(){
+        doCopy().then(function(ok){ if (cpBtn) cpBtn.textContent = ok ? "복사됨" : "다시 복사"; });
+      }
+      if (cpBtn) cpBtn.onclick = copyAndShow;
+      if (kakaoBtn) kakaoBtn.onclick = copyAndShow; /* 링크 이동은 그대로 진행 */
+      receipt.textContent = (tid ? "접수번호 " + tid + " · " : "") + "연락처 " + payload.phone;
       form.hidden = true;
       done.hidden = false;
-      var sec = document.getElementById("consult-form");
-      var y = sec.getBoundingClientRect().top + window.pageYOffset - 64;
+      var y = done.getBoundingClientRect().top + window.pageYOffset - 84;
       window.scrollTo({ top: Math.max(y, 0), behavior: "smooth" });
     } catch (err) {
       showMsg("접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 페이지를 새로고침 후 다시 신청해 주세요.");
