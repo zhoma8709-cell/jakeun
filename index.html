@@ -978,6 +978,17 @@ document.addEventListener('click', function(e){
           <p class="err" id="errWork" hidden>필요한 공사를 하나 이상 선택해 주세요.</p>
         </fieldset>
 
+        <fieldset class="chipset" id="fsBudget">
+          <legend>생각하는 예산 <span style="color:var(--dim);font-weight:600">(선택)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="budget" value="300만 원 이하"><span>300만 원 이하</span></label>
+            <label class="chip"><input type="radio" name="budget" value="300~500만 원"><span>300~500만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="500~1,000만 원"><span>500~1,000만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="1,000만 원 이상"><span>1,000만 원 이상</span></label>
+            <label class="chip"><input type="radio" name="budget" value="아직 모르겠어요"><span>아직 모르겠어요</span></label>
+          </div>
+        </fieldset>
+
         <div class="field" id="fdName">
           <label for="fName">성함 / 매장명</label>
           <input type="text" id="fName" name="name" placeholder="예: 홍길동 / ○○카페" autocomplete="name" enterkeyhint="next" maxlength="40">
@@ -1139,7 +1150,7 @@ document.addEventListener('click', function(e){
   region.addEventListener("input", function(){ $("#fdRegion").classList.remove("invalid"); $("#errRegion").hidden = true; });
   phone.addEventListener("input", function(){ $("#fdPhone").classList.remove("invalid"); $("#errPhone").hidden = true; });
   agree.addEventListener("change", function(){ $("#agreeRow").classList.remove("invalid"); });
-  $$(".chip input").forEach(function(c){ c.addEventListener("change", function(){ $("#errWork").hidden = true; }); });
+  $$("#fsWork .chip input").forEach(function(c){ c.addEventListener("change", function(){ $("#errWork").hidden = true; }); });
 
   /* ---- 개인정보 모달 ---- */
   var modal = $("#privacyModal");
@@ -1205,7 +1216,7 @@ document.addEventListener('click', function(e){
       estimate: "사진·현장 확인 후 가견적 안내",
       region: region.value.trim(),
       startWhen: "",
-      budget: "",
+      budget: (form.querySelector("input[name=budget]:checked") || {}).value || "",
       name: nameEl.value.trim(),
       phone: phone.value.trim(),
       memo: memo,
